@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Nexus Bloom — Member Register{% endblock %}
+{% block body %}
+<div class="wrap">
+  <h1 class="page">Member register</h1>
+  <p class="lede">Every member has a unique QR code on their card. Scanning it opens their live record and shows whether this semester's renewal payment has been received or is still pending.</p>
+
+  <div class="stats">
+    <div class="panel stat"><div class="k">Total members</div><div class="v">{{ total }}</div></div>
+    <div class="panel stat active"><div class="k">Active (paid)</div><div class="v">{{ counts['ACTIVE'] }}</div></div>
+    <div class="panel stat pending"><div class="k">Pending renewal</div><div class="v">{{ counts['PENDING_RENEWAL'] }}</div></div>
+    <div class="panel stat expired"><div class="k">Expired</div><div class="v">{{ counts['EXPIRED'] }}</div></div>
+  </div>
+
+  <div class="toolbar">
+    <form method="get" action="/" style="display:flex;gap:10px;flex:1;flex-wrap:wrap">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search by name or member ID…" aria-label="Search members">
+      {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+      <button class="btn dark" type="submit">Search</button>
+    </form>
+    <div class="tabs">
+      <a class="tab {{ 'on' if not status }}" href="/?q={{ q|urlencode }}">All</a>
+      <a class="tab {{ 'on' if status == 'active' }}" href="/?q={{ q|urlencode }}&status=active">Active</a>
+      <a class="tab {{ 'on' if status == 'pending' }}" href="/?q={{ q|urlencode }}&status=pending">Pending</a>
+      <a class="tab {{ 'on' if status == 'expired' }}" href="/?q={{ q|urlencode }}&status=expired">Expired</a>
+    </div>
+    <a class="btn" href="/admin/new">+ Enrol member</a>
+  </div>
+
+  <div class="panel" style="overflow:hidden">
+    {% if rows %}
+    <div style="overflow-x:auto">
+    <table class="reg">
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th>Member ID</th>
+          <th>Tier</th>
+          <th>Standing</th>
+          <th>Semester payment</th>
+          <th>Valid through</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td class="name-cell"><b>{{ r.m.name }}</b><span>{{ r.m.email }}</span></td>
+          <td class="mono">{{ r.m.member_id }}</td>
+          <td>{{ r.m.tier }}</td>
+          <td><span class="pill {{ r.st.status_key }}">{{ r.st.status_label }}</span></td>
+          <td>
+            {% if r.st.payment_status == 'PAID' %}
+              <b>{{ r.st.paid_amount|kes }}</b><br>
+              <span style="font-size:12px;color:#8a8478">{{ r.st.semester_paid_for }} · {{ r.st.paid_on|carddate }}</span>
+            {% else %}
+              <span style="color:#9a5c08;font-weight:600">Outstanding {{ r.st.due_amount|kes }}</span><br>
+              <span style="font-size:12px;color:#8a8478">{{ r.st.current_semester_label }}</span>
+            {% endif %}
+          </td>
+          <td>{{ r.st.card_valid_through }}</td>
+          <td>
+            <div class="actions">
+              <a class="btn ghost sm" href="/cards/{{ r.m.member_id }}">View card</a>
+              <a class="btn dark sm" href="/admin/member/{{ r.m.member_id }}">Manage</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="empty">No members match this filter. <a href="/">Show all members</a>.</div>
+    {% endif %}
+  </div>
+</div>
+<footer class="foot">Nexus Bloom · Grow · Connect · Elevate — register stored at <span class="mono">data/members.json</span></footer>
+{% endblock %}

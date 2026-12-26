@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "_brand.html" as brand %}
+{% block title %}{{ m.name }} — Nexus Bloom membership verification{% endblock %}
+{% block bodyclass %}verify-body{% endblock %}
+{% block topbar %}{% endblock %}
+
+{% block body %}
+<div class="verify-shell">
+  <div class="verify-brand">
+    {{ brand.lotus(46, stroke="#E8B94A", stroke_width=2.4) }}
+    <div>
+      <div class="wordmark"><span>NEXUS</span><span>BLOOM</span></div>
+      <div class="tag">GROW · CONNECT · ELEVATE</div>
+    </div>
+  </div>
+
+  <div class="vcard">
+    <div class="vhead">
+      <div class="avatar">{{ m.name[:1]|upper }}</div>
+      <h1>{{ m.name }}</h1>
+      <div class="role">NEXUS {{ m.tier|upper }} MEMBER</div>
+      <div class="mid">Member ID <span class="mono">{{ m.member_id }}</span></div>
+    </div>
+
+    <div class="status-band {{ st.status_key }}">
+      <div class="badge">{{ st.status_label }}</div>
+      <div class="headline">{{ st.status_headline }}</div>
+      <div class="summary">{{ st.status_summary }}</div>
+    </div>
+
+    <div class="vbody">
+      <dl class="kv">
+        <dt>Current semester</dt>
+        <dd>{{ st.current_semester_label }}</dd>
+
+        <dt>Renewed this semester</dt>
+        <dd>
+          {% if st.renewed_this_semester %}
+            <b style="color:#4fd39c">Yes</b> — payment received
+          {% else %}
+            <b style="color:#F0AA45">No</b> — payment pending
+          {% endif %}
+        </dd>
+
+        {% if st.payment_status == 'PAID' %}
+        <dt>Semester payment</dt>
+        <dd><b>{{ st.paid_amount|kes }}</b> received {{ st.paid_on|longdate }}</dd>
+        <dt>Payment covers</dt>
+        <dd>{{ st.semester_paid_for }}</dd>
+        <dt>Valid through</dt>
+        <dd>{{ st.valid_through|longdate }}</dd>
+        <dt>Next renewal due</dt>
+        <dd>{{ st.next_due|longdate }}</dd>
+        {% else %}
+        <dt>Semester payment</dt>
+        <dd><b style="color:#F0AA45">Pending</b> — {{ st.due_amount|kes }} due</dd>
+        <dt>Last semester paid</dt>
+        <dd>{{ st.semester_paid_for or 'None on record' }}</dd>
+        <dt>Renewal due by</dt>
+        <dd>{{ st.next_due|longdate }}</dd>
+        {% endif %}
+      </dl>
+    </div>
+
+    <div class="vfoot">
+      <span>Verified <b>{{ checked_on|longdate }}</b></span>
+      <span>Nexus Bloom · <b>www.nexusbloom.com</b></span>
+    </div>
+  </div>
+
+  <p class="verify-note">
+    This page shows the member's live record and is generated when the QR code is scanned,
+    so it always reflects the most recent payment status recorded by Nexus Bloom.
+  </p>
+</div>
+{% endblock %}

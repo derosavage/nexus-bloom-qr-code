@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "_brand.html" as brand %}
+{% block title %}Enrol a member — Nexus Bloom{% endblock %}
+{% block crumb %}Enrol a member{% endblock %}
+{% block topactions %}
+<a class="btn ghost" href="/">← Register</a>
+{% endblock %}
+
+{% block body %}
+<div class="wrap" style="max-width:760px">
+  <h1 class="page">Enrol a member</h1>
+  <p class="lede">A unique QR code is generated from the member's record. The QR always resolves to their live standing, so the same card shows “Pending renewal” until the semester payment is recorded, then “Active”.</p>
+
+  <div class="panel section">
+    <form method="post" action="/admin/new">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="name">Full name</label>
+          <input id="name" name="name" required placeholder="e.g. KEMI ADEYEMI" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tier">Membership tier</label>
+          <select id="tier" name="tier">
+            <option value="Elite">Elite — KES 2,500 / semester</option>
+            <option value="Premium">Premium — KES 1,500 / semester</option>
+            <option value="Standard">Standard — KES 1,000 / semester</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="today">Enrolment date</label>
+          <input id="today" name="today" type="date">
+          <span class="hint">Defaults to today; sets the member ID year and starting semester.</span>
+        </div>
+        <div class="field">
+          <label for="email">Email <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="email" name="email" type="email" placeholder="member@example.com">
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="phone" name="phone" placeholder="+254 7…">
+        </div>
+        <div class="field full">
+          <label class="check">
+            <input type="checkbox" name="renew_now" value="1">
+            Semester payment already received — enrol as <b>Active</b>
+          </label>
+          <span class="hint">Leave unticked to enrol as <b>Pending renewal</b> until the payment is recorded.</span>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Create member &amp; generate card</button>
+        <a class="btn ghost" href="/">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

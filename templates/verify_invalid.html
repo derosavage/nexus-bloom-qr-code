@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% import "_brand.html" as brand %}
+{% block title %}Unknown card — Nexus Bloom{% endblock %}
+{% block bodyclass %}verify-body{% endblock %}
+{% block topbar %}{% endblock %}
+
+{% block body %}
+<div class="verify-shell">
+  <div class="verify-brand">
+    {{ brand.lotus(46, stroke="#E8B94A", stroke_width=2.4) }}
+    <div>
+      <div class="wordmark"><span>NEXUS</span><span>BLOOM</span></div>
+      <div class="tag">GROW · CONNECT · ELEVATE</div>
+    </div>
+  </div>
+
+  <div class="vcard">
+    <div class="status-band expired" style="border-bottom:none">
+      <div class="badge">Not recognised</div>
+      <div class="headline">This QR code isn't linked to a member</div>
+      <div class="summary">
+        We couldn't find a Nexus Bloom member record for this code. It may be a sample or
+        cancelled card. Ask the member to show their current digital card, or contact us at
+        www.nexusbloom.com.
+      </div>
+    </div>
+    <div class="vfoot">
+      <span>Reference <b class="mono">{{ token[:6] }}…</b></span>
+      <span>Nexus Bloom · <b>www.nexusbloom.com</b></span>
+    </div>
+  </div>
+</div>
+{% endblock %}

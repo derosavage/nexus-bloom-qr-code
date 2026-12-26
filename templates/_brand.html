@@ -1,0 +1,93 @@
+{# Nexus Bloom brand marks, inline SVG so cards print without external assets. #}
+
+{% macro lotus(size=120, stroke="#E8B94A", stroke_width=2.6, fill="none", cls="") -%}
+<svg class="lotus {{ cls }}" width="{{ size }}" height="{{ (size * 0.84) | round | int }}"
+     viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g stroke="{{ stroke }}" stroke-width="{{ stroke_width }}" stroke-linejoin="round" stroke-linecap="round" fill="{{ fill }}">
+    <path d="M60 6 C 73 28, 73 56, 60 80 C 47 56, 47 28, 60 6 Z"/>
+    <path d="M37 20 C 52 36, 55 58, 49 82 C 30 70, 24 42, 37 20 Z"/>
+    <path d="M83 20 C 68 36, 65 58, 71 82 C 90 70, 96 42, 83 20 Z"/>
+    <path d="M16 40 C 30 45, 45 58, 49 84 C 26 82, 9 66, 16 40 Z"/>
+    <path d="M104 40 C 90 45, 75 58, 71 84 C 94 82, 111 66, 104 40 Z"/>
+    <path d="M28 88 C 42 94, 52 95, 60 95 C 68 95, 78 94, 92 88"/>
+  </g>
+</svg>
+{%- endmacro %}
+
+{% macro crown(size=44, fill="#E8B94A") -%}
+<svg width="{{ size }}" height="{{ (size * 0.72) | round | int }}" viewBox="0 0 80 58"
+     fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M8 42 L5 14 L23 28 L40 6 L57 28 L75 14 L72 42 Z" fill="{{ fill }}"/>
+  <rect x="10" y="46" width="60" height="7" rx="2" fill="{{ fill }}"/>
+  <circle cx="5" cy="12" r="3.2" fill="{{ fill }}"/>
+  <circle cx="40" cy="4" r="3.6" fill="{{ fill }}"/>
+  <circle cx="75" cy="12" r="3.2" fill="{{ fill }}"/>
+</svg>
+{%- endmacro %}
+
+{% macro emblem(size=180, gold="#E8B94A") -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 184 184"
+     fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="nbArcTop" d="M 22,92 A 70,70 0 0 1 162,92"/>
+    <path id="nbArcBottom" d="M 16,92 A 76,76 0 0 0 168,92"/>
+  </defs>
+  <circle cx="92" cy="92" r="84" stroke="{{ gold }}" stroke-width="2.2"/>
+  <circle cx="92" cy="92" r="79" stroke="{{ gold }}" stroke-width="1"/>
+  <circle cx="92" cy="92" r="42" stroke="{{ gold }}" stroke-width="1" opacity="0.55"/>
+  <text fill="{{ gold }}" font-family="Georgia, 'Times New Roman', serif" font-size="12.5"
+        letter-spacing="2.6" text-anchor="middle">
+    <textPath href="#nbArcTop" startOffset="50%">ONE COMMUNITY</textPath>
+  </text>
+  <text fill="{{ gold }}" font-family="Georgia, 'Times New Roman', serif" font-size="12.5"
+        letter-spacing="2.4" text-anchor="middle">
+    <textPath href="#nbArcBottom" startOffset="50%">LIMITLESS GROWTH</textPath>
+  </text>
+  <circle cx="46" cy="58" r="2.2" fill="{{ gold }}"/>
+  <circle cx="138" cy="58" r="2.2" fill="{{ gold }}"/>
+  <g transform="translate(62,66) scale(0.5)" stroke="{{ gold }}" stroke-width="4.2"
+     stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M60 6 C 73 28, 73 56, 60 80 C 47 56, 47 28, 60 6 Z"/>
+    <path d="M37 20 C 52 36, 55 58, 49 82 C 30 70, 24 42, 37 20 Z"/>
+    <path d="M83 20 C 68 36, 65 58, 71 82 C 90 70, 96 42, 83 20 Z"/>
+    <path d="M16 40 C 30 45, 45 58, 49 84 C 26 82, 9 66, 16 40 Z"/>
+    <path d="M104 40 C 90 45, 75 58, 71 84 C 94 82, 111 66, 104 40 Z"/>
+  </g>
+</svg>
+{%- endmacro %}
+
+{% macro icon_discount(size=44) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="30" cy="30" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M32 15 L16 33" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+</svg>
+{%- endmacro %}
+
+{% macro icon_calendar(size=44) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <rect x="9" y="12" width="30" height="27" rx="4" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M9 20 H39 M17 8 V15 M31 8 V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M24 23.5 l2.6 5.2 5.7.8 -4.1 4 1 5.7 -5.2-2.7 -5.2 2.7 1-5.7 -4.1-4 5.7-.8 Z"
+        fill="currentColor"/>
+</svg>
+{%- endmacro %}
+
+{% macro icon_community(size=44) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="24" cy="18.5" r="5" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M13.5 34.5 C 15 28.5, 19 26, 24 26 C 29 26, 33 28.5, 34.5 34.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="15" cy="22" r="3" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="33" cy="22" r="3" stroke="currentColor" stroke-width="1.6"/>
+</svg>
+{%- endmacro %}
+
+{% macro icon_star(size=44) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M24 11.5 L27.9 19.4 L36.6 20.7 L30.3 26.8 L31.8 35.4 L24 31.3 L16.2 35.4 L17.7 26.8 L11.4 20.7 L20.1 19.4 Z"
+        fill="currentColor"/>
+</svg>
+{%- endmacro %}

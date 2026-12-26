@@ -1,0 +1,24 @@
+{% import "_brand.html" as brand %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Nexus Bloom{% endblock %}</title>
+  <link rel="stylesheet" href="/static/cards.css">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+{% block topbar %}
+<header class="topbar no-print">
+  <a class="brand" href="/">
+    {{ brand.lotus(34, stroke="#E8B94A") }}
+    <b>NEXUS BLOOM</b>
+  </a>
+  <span class="crumb">{% block crumb %}Member register{% endblock %}</span>
+  <span class="spacer"></span>
+  {% block topactions %}{% endblock %}
+</header>
+{% endblock %}
+{% block body %}{% endblock %}
+</body>
+</html>

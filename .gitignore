@@ -1,0 +1,16 @@
+# member register — contains every member's QR token, never commit
+data/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# editors / os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

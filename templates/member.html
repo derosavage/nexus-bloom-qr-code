@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% import "_brand.html" as brand %}
+{% block title %}{{ m.name }} — Member record{% endblock %}
+{% block crumb %}{{ m.name }} · {{ m.member_id }}{% endblock %}
+{% block topactions %}
+<a class="btn" href="/cards/{{ m.member_id }}">View card</a>
+<a class="btn ghost" href="/">← Register</a>
+{% endblock %}
+
+{% block body %}
+<div class="wrap" style="max-width:1060px">
+  <h1 class="page">{{ m.name }}</h1>
+  <p class="lede">
+    <span class="pill {{ st.status_key }}">{{ st.status_label }}</span>
+    &nbsp; {{ st.status_summary }}
+  </p>
+
+  <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start">
+    <div>
+      <div class="panel section" id="payment">
+        <h2>Semester payment</h2>
+        <p class="sub">Recording a received payment renews the membership immediately and changes what the member's QR code shows.</p>
+
+        {% if st.status == 'ACTIVE' %}
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+            <span class="pill active">Renewed</span>
+            <span style="font-size:14px">
+              <b>{{ st.paid_amount|kes }}</b> received {{ st.paid_on|carddate }}
+              · covers <b>{{ st.semester_paid_for }}</b>
+              {% if st.payment_method %}· {{ st.payment_method }}{% endif %}
+              {% if st.payment_reference %}· ref <span class="mono">{{ st.payment_reference }}</span>{% endif %}
+            </span>
+          </div>
+        {% elif st.status == 'PENDING' %}
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+            <span class="pill pending">Awaiting payment</span>
+            <span style="font-size:14px">Outstanding for <b>{{ st.current_semester_label }}</b>: <b>{{ st.due_amount|kes }}</b></span>
+          </div>
+        {% else %}
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+            <span class="pill expired">Expired</span>
+            <span style="font-size:14px">Last paid for <b>{{ st.semester_paid_for }}</b> (lapsed {{ st.paid_through|carddate }}). Outstanding for <b>{{ st.current_semester_label }}</b>: <b>{{ st.due_amount|kes }}</b></span>
+          </div>
+        {% endif %}
+
+        <form method="post" action="/admin/member/{{ m.member_id }}/renew">
+          <div class="form-grid">
+            <div class="field">
+              <label for="semester">Payment covers</label>
+              <select id="semester" name="semester">
+                {% for s in semesters %}
+                <option value="{{ s.key }}" {{ 'selected' if s.current }}>{{ s.label }}{{ ' — current' if s.current }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="paid_on">Payment date</label>
+              <input id="paid_on" name="paid_on" type="date" value="{{ today.isoformat() }}">
+            </div>
+            <div class="field">
+              <label for="method">Method</label>
+              <select id="method" name="method">
+                <option>M-Pesa</option>
+                <option>Bank transfer</option>
+                <option>Card</option>
+                <option>Cash</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reference">Reference <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+              <input id="reference" name="reference" placeholder="e.g. QK1234ABCD">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Record payment &amp; renew</button>
+          </div>
+        </form>
+
+        {% if st.status != 'PENDING' %}
+        <form method="post" action="/admin/member/{{ m.member_id }}/pending" style="margin-top:16px"
+              onsubmit="return confirm('Return {{ m.name }} to pending renewal? This clears the recorded payment.');">
+          <button class="btn danger sm" type="submit">Reverse payment → pending renewal</button>
+        </form>
+        {% endif %}
+      </div>
+
+      {% if st.history %}
+      <div class="panel section" style="margin-top:18px">
+        <h2>Payment history</h2>
+        <p class="sub">Earlier semester payments kept for audit.</p>
+        <table class="reg">
+          <thead><tr><th>Semester</th><th>Paid</th><th>Amount</th><th>Method</th><th>Reference</th></tr></thead>
+          <tbody>
+          {% for h in st.history %}
+            <tr>
+              <td>{{ h.semester_label or h.semester }}</td>
+              <td>{{ h.paid_on_fmt or h.paid_on }}</td>
+              <td>{{ h.paid_amount|kes }}</td>
+              <td>{{ h.method or '—' }}</td>
+              <td class="mono">{{ h.reference or '—' }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <div class="panel section">
+        <h2>Member record</h2>
+        <p class="sub">As shown on the card and the verification page.</p>
+        <dl class="kv">
+          <dt>Member ID</dt><dd class="mono">{{ m.member_id }}</dd>
+          <dt>Name</dt><dd>{{ m.name }}</dd>
+          <dt>Tier</dt><dd>Nexus {{ m.tier }}</dd>
+          <dt>Email</dt><dd>{{ m.email or '—' }}</dd>
+          <dt>Phone</dt><dd>{{ m.phone or '—' }}</dd>
+          <dt>Enrolled</dt><dd>{{ m.joined|carddate }}</dd>
+          <dt>Standing</dt><dd><span class="pill {{ st.status_key }}">{{ st.status_label }}</span></dd>
+          <dt>Renewed this semester</dt><dd>{{ 'Yes' if st.renewed_this_semester else 'No' }} ({{ st.current_semester_label }})</dd>
+          <dt>Paid through</dt><dd>{{ st.paid_through|longdate if st.paid_through else '—' }}</dd>
+          <dt>Next due</dt><dd>{{ st.next_due|longdate }}</dd>
+        </dl>
+      </div>
+
+      <div class="panel section" style="margin-top:18px">
+        <h2>QR verification link</h2>
+        <p class="sub">Unique to this member. Anyone scanning the back of the card lands on this URL.</p>
+        <div style="text-align:center;margin:8px 0 14px">
+          <img src="/cards/{{ m.member_id }}/qr.png" width="190" height="190" alt="Verification QR code for {{ m.name }}"
+               style="border:1px solid #e6e0d3;border-radius:10px;padding:8px;background:#fff">
+        </div>
+        <p class="mono" style="word-break:break-all;background:#f6f2e9;border:1px solid #e6e0d3;border-radius:10px;padding:10px 12px;margin:0">
+          {{ verify_url }}
+        </p>
+        <div class="form-actions">
+          <a class="btn dark sm" href="{{ verify_url }}" target="_blank" rel="noopener">Open verification page</a>
+          <a class="btn ghost sm" href="/cards/{{ m.member_id }}/qr.png" download="{{ m.member_id }}-qr.png">Download QR</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

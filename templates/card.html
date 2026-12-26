@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% import "_brand.html" as brand %}
+{% block title %}{{ m.name }} — Nexus Bloom Membership Card{% endblock %}
+{% block crumb %}{{ m.name }} · {{ m.member_id }}{% endblock %}
+{% block topactions %}
+<a class="btn ghost" href="/admin/member/{{ m.member_id }}">Manage member</a>
+<a class="btn ghost" href="/">← Register</a>
+{% endblock %}
+
+{% block body %}
+<div class="card-toolbar no-print">
+  <a class="btn dark" href="/admin/member/{{ m.member_id }}">Payment settings</a>
+  <a class="btn" href="/cards/{{ m.member_id }}?print=1">Print card</a>
+  <a class="btn ghost" href="/cards/{{ m.member_id }}/qr.png" download="{{ m.member_id }}-qr.png">Download QR (PNG)</a>
+  <a class="btn ghost" href="/cards/{{ m.member_id }}/qr.svg" download="{{ m.member_id }}-qr.svg">Download QR (SVG)</a>
+  <a class="btn ghost" href="{{ verify_url }}" target="_blank" rel="noopener">Open QR link</a>
+</div>
+
+<div class="cards-sheet">
+
+  <!-- ============================== FRONT ============================== -->
+  <div class="card-scene">
+  <article class="card front" aria-label="Membership card front">
+    <div class="watermark">{{ brand.lotus(660, stroke="#E8B94A", stroke_width=1.6) }}</div>
+
+    <div class="brand-row">
+      {{ brand.lotus(128, stroke="#E8B94A", stroke_width=2.4) }}
+      <div class="brand-text">
+        <div class="wordmark"><span>NEXUS</span><span>BLOOM</span></div>
+        <div class="tagline">GROW · CONNECT · ELEVATE</div>
+      </div>
+    </div>
+
+    {% if m.tier == 'Elite' %}
+    <div class="elite-ribbon">
+      {{ brand.crown(46) }}
+      <div class="t">NEXUS ELITE</div>
+      <div class="s">MEMBER</div>
+    </div>
+    {% endif %}
+
+    <div class="who">
+      <div class="name">{{ m.name }}</div>
+      <div class="role">NEXUS {{ m.tier|upper }} MEMBER</div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="meta">
+      <div>
+        <div class="k">MEMBER ID</div>
+        <div class="v">{{ m.member_id }}</div>
+      </div>
+      <div>
+        <div class="k">VALID THROUGH</div>
+        <div class="v {{ 'small' if st.status != 'ACTIVE' }}">{{ st.card_valid_through }}</div>
+      </div>
+    </div>
+
+    <div class="emblem-wrap">
+      {{ brand.emblem(222) }}
+    </div>
+  </article>
+  </div>
+
+  <!-- ============================== BACK ============================== -->
+  <div class="card-scene">
+  <article class="card back" aria-label="Membership card back">
+    <div class="watermark" style="right:auto;left:-60px;top:100px;width:560px;height:460px;transform:scaleX(-1)">
+      {{ brand.lotus(560, stroke="#E8B94A", stroke_width=1.6) }}
+    </div>
+
+    <div class="brand-mini">
+      {{ brand.lotus(78, stroke="#E8B94A", stroke_width=2.6) }}
+      <div>
+        <div class="wordmark"><span>NEXUS</span><span>BLOOM</span></div>
+        <div class="tagline">GROW · CONNECT · ELEVATE</div>
+      </div>
+    </div>
+
+    <div class="thanks">
+      <p>Thank you for being an integral part of the Nexus Bloom community.</p>
+      <p>Together, we grow, connect, and elevate.</p>
+    </div>
+
+    <div class="qr-block">
+      <div class="qr">{{ qr_svg|safe }}</div>
+      <div class="scan">SCAN TO VERIFY</div>
+    </div>
+
+    <div class="rule2"></div>
+
+    <div class="perks">
+      <div class="perk">{{ brand.icon_discount(52) }}<div class="lbl">EXCLUSIVE<br>DISCOUNTS</div></div>
+      <div class="perk">{{ brand.icon_calendar(52) }}<div class="lbl">PRIORITY<br>ACCESS</div></div>
+      <div class="perk">{{ brand.icon_community(52) }}<div class="lbl">MEMBER<br>COMMUNITY</div></div>
+      <div class="perk">{{ brand.icon_star(52) }}<div class="lbl">PREMIUM<br>EXPERIENCES</div></div>
+    </div>
+
+    <div class="bottom-gold">WWW.NEXUSBLOOM.COM</div>
+  </article>
+  </div>
+
+</div>
+<p class="hint-line no-print">
+  QR code is unique to this member and resolves to <code>{{ verify_url }}</code> — scanning it shows live standing:
+  <b>{{ st.status_label }}</b>.
+</p>
+
+{% if auto_print %}
+<script>window.addEventListener('load', function(){ setTimeout(function(){ window.print(); }, 350); });</script>
+{% endif %}
+{% endblock %}
